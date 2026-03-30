@@ -1,73 +1,184 @@
-# React + TypeScript + Vite
+# 🚀 CodeLeap Test Frontend
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+Frontend application built as part of the CodeLeap technical challenge. This project consumes a REST API and allows users to create, list, update, and delete posts.
 
-Currently, two official plugins are available:
+---
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) (or [oxc](https://oxc.rs) when used in [rolldown-vite](https://vite.dev/guide/rolldown)) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+## 🛠️ Tech Stack
 
-## React Compiler
+* React 19
+* TypeScript
+* Vite
+* TailwindCSS
+* TanStack Router
+* TanStack Query
+* TanStack Form
+* Zod
+* React Toastify
+* date-fns
 
-The React Compiler is currently not compatible with SWC. See [this issue](https://github.com/vitejs/vite-plugin-react/issues/428) for tracking the progress.
+---
 
-## Expanding the ESLint configuration
+## 📦 Installation
 
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
+Clone the repository:
 
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
-
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+```bash
+git clone https://github.com/RicarGit/CodeLeap_Test.git
 ```
 
-You can also install [eslint-plugin-react-x](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-dom) for React-specific lint rules:
+Navigate to the project folder:
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
-
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+```bash
+cd CodeLeap_Test
 ```
+
+Install dependencies:
+
+```bash
+npm install
+```
+
+---
+
+## ⚙️ Environment Variables
+
+This project uses environment variables to configure the API URL.
+
+Create a `.env` file in the root of the project:
+
+```env
+VITE_API_URL=https://your-api-url.com
+```
+
+> ⚠️ The `VITE_` prefix is required for Vite to expose variables to the frontend.
+
+---
+
+## ▶️ Running the Project
+
+Start the development server:
+
+```bash
+npm run dev
+```
+
+The app will be available at:
+
+```
+http://localhost:5173
+```
+
+---
+
+## 🏗️ Build for Production
+
+```bash
+npm run build
+```
+
+Preview the production build:
+
+```bash
+npm run preview
+```
+
+---
+
+## 📜 Available Scripts
+
+* `npm run dev` → Start development server
+* `npm run build` → Type-check and build for production
+* `npm run preview` → Preview production build
+* `npm run lint` → Run ESLint
+
+---
+
+## 📁 Project Structure (Overview)
+
+```
+src/
+│   main.tsx
+│   routeTree.gen.ts
+│   styles.css
+│
+├───assets
+│       bx_bx-edit.svg
+│       ic_baseline-delete-forever.svg
+│
+├───components
+│   │   Button.tsx
+│   │   Post.tsx
+│   │
+│   ├───forms
+│   │       PostForm.tsx
+│   │       SignupForm.tsx
+│   │
+│   ├───inputs
+│   │       InputText.tsx
+│   │       InputTextArea.tsx
+│   │
+│   ├───modals
+│   │       DeleteModal.tsx
+│   │       EditModal.tsx
+│   │       Modal.tsx
+│   │       ModalCard.tsx
+│   │
+│   └───titles
+│           SubTitle.tsx
+│           Title.tsx
+│
+├───config
+│       api.ts
+│
+├───pages
+│       MainFeed.tsx
+│       NotFound.tsx
+│       Signup.tsx
+│
+├───routes
+│   │   index.tsx
+│   │   __root.tsx
+│   │
+│   └───feed
+│           index.tsx
+│
+└───services
+    └───posts
+            posts.api.ts
+            posts.mutations.ts
+            posts.queries.ts
+```
+
+---
+
+## ✨ Features
+
+* Create posts
+* List posts (infinite scroll)
+* Update posts
+* Delete posts
+* Form validation with Zod
+* Server state management with TanStack Query
+* Toast notifications for feedback
+
+---
+
+## 🌐 Deployment
+
+This project is configured as a Single Page Application (SPA).
+
+When deploying (e.g., on Vercel), make sure to configure route fallback using a `vercel.json` file to avoid 404 errors on refresh.
+
+---
+
+## 📌 Notes
+
+* Do NOT commit your `.env` file
+* You can create a `.env.example` to share required environment variables
+
+---
+
+## 📄 License
+
+This project is for study and technical assessment purposes only.
